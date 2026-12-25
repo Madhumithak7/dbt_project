@@ -18,7 +18,7 @@ This project's `macros/title_case.sql`:
     array_to_string(
         list_transform(
             string_split(lower(trim({{ column_name }})), ' '),
-            word -> upper(word[1:1]) || word[2:]
+            lambda word: upper(word[1:1]) || word[2:]
         ),
         ' '
     )
