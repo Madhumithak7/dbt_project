@@ -14,7 +14,7 @@ dbt_demo_project/
 └── tests/                  # singular (custom) tests
 ```
 
-This mirrors the medallion architecture from `data-pipeline-concepts`
+This mirrors the medallion architecture from `ETL_ELT_Project`
 almost exactly: `seeds`/raw sources = bronze, `staging` = silver,
 `marts` = gold.
 

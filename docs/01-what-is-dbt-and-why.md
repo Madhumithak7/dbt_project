@@ -10,7 +10,7 @@ AS SELECT` / `CREATE VIEW AS SELECT` statements it runs **against a
 warehouse that already has raw data loaded into it.**
 
 This is the direct implementation of the ELT pattern's "T" — see this
-repo series' `data-pipeline-concepts/docs/02-elt-explained.md` for the
+repo series' `ETL_ELT_Project/docs/02-elt-explained.md` for the
 full ELT explanation. dbt is, quite literally, what most teams mean
 when they say "we do ELT."
 

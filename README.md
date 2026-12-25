@@ -1,5 +1,3 @@
-# dbt_project
-
 # dbt Deep Dive — ETL/ELT Transformation, Explained and Run
 
 A depth-first companion to this series' SQL and AWS pipeline projects,
@@ -15,7 +13,7 @@ cost.
 
 ## Why this project exists
 
-The other two projects in this series (`sql-portfolio-quickbyte`,
+The other two projects in this series (`fastfooddb_sql`,
 `sales-data-pipeline`) prove I can write production-shaped SQL and
 build a real AWS-based pipeline. This project goes one level deeper on
 specifically **dbt** — the tool that sits at the center of the modern
@@ -26,7 +24,7 @@ nothing here is a claim taken on faith.
 
 ```bash
 git clone <this-repo>
-cd dbt-deep-dive/dbt_demo_project
+cd dbt_project/dbt_demo_project
 pip install dbt-core dbt-duckdb
 
 dbt seed              # loads 3 small CSVs (customers, orders, products)
@@ -92,7 +90,7 @@ SCD Type 2 promises, verified rather than asserted.
 ## Repo structure
 
 ```
-dbt-deep-dive/
+dbt_project/
 ├── docs/                          # the 10 concept docs + sprint plan
 ├── dbt_demo_project/
 │   ├── seeds/                     # 3 small CSVs, deliberately messy
@@ -111,10 +109,10 @@ dbt-deep-dive/
 
 | Concept | Where else it appears |
 |---|---|
-| ELT pattern, medallion architecture | `data-pipeline-concepts` — this project is that theory, made runnable |
+| ELT pattern, medallion architecture | `ETL_ELT_Project` — this project is that theory, made runnable |
 | dbt against a real cloud warehouse (Athena) | `sales-data-pipeline/dbt_project/` — the production-shaped sibling to this DuckDB demo |
 | Why that project's CI only runs `dbt parse`, not a full run | `sales-data-pipeline/docs/decisions.md` (ADR-6) — contrast with this project's CI, which safely runs everything since there are no cloud secrets involved |
-| Full SQL fundamentals underlying every model here | `sql-portfolio-quickbyte` |
+| Full SQL fundamentals underlying every model here | `fastfooddb_sql` |
 
 ## A note on how this was built
 

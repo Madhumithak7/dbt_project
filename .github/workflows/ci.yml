@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  dbt-pipeline:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dbt_demo_project
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dbt-core and dbt-duckdb
+        run: pip install dbt-core dbt-duckdb
+
+      - name: dbt seed
+        # Loads the CSVs fresh on every CI run -- no persisted state
+        # between runs, so this genuinely proves the project works
+        # from a clean clone, not just on the original developer's
+        # machine.
+        run: dbt seed --profiles-dir .
+
+      - name: dbt run
+        run: dbt run --profiles-dir .
+
+      - name: dbt test
+        # This is the step that actually blocks a bad PR: if a change
+        # to any model breaks a uniqueness, not-null, accepted-values,
+        # relationships, or the singular negative-sales test, this
+        # step fails and the PR shows a red X before merge.
+        run: dbt test --profiles-dir .
+
+      - name: dbt snapshot
+        run: dbt snapshot --profiles-dir .

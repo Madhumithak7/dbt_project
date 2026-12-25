@@ -10,7 +10,7 @@ table's contents — seeds are not incremental or append-only.
 
 ## Snapshots — SCD Type 2, implemented and actually verified
 
-Covered conceptually in `data-pipeline-concepts/docs/06-slowly-
+Covered conceptually in `ETL_ELT_Project/docs/06-slowly-
 changing-dimensions.md`. This section shows dbt's specific mechanism
 for it, **with real before/after output** — not a hypothetical.
 

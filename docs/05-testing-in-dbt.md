@@ -75,5 +75,5 @@ in `fct_sales`) gets caught automatically, before merge, by the
 `accepted_values` or `relationships` tests failing in CI — not
 discovered days later by someone noticing a wrong number on a
 dashboard. This is the same three-layer testing philosophy documented
-in `data-pipeline-concepts/docs/09-data-quality-and-testing.md`,
+in `ETL_ELT_Project/docs/09-data-quality-and-testing.md`,
 here shown as dbt's specific, built-in implementation of it.
